@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
@@ -18,12 +19,18 @@ type ExpertiseCategory = {
   title: string
   titleLines?: string[]
   href: string
+  image: { src: string; alt: string; position: string }
   services: ExpertiseService[]
 }
 
 const expertiseCategories: ExpertiseCategory[] = [
   {
     number: '01', title: 'Conception & fabrication', titleLines: ['Conception', '& fabrication'], href: '/conception-fabrication',
+    image: {
+      src: '/images/services/prototypage/prototype-mecanisme-roulette-plv.jpeg',
+      alt: 'Prototype de mécanisme à roulette pour une PLV',
+      position: '50% 50%',
+    },
     services: [
       { name: 'Scan 3D', href: '/services/scan-3d' },
       { name: 'Modélisation 3D', href: '/services/modelisation-3d' },
@@ -34,6 +41,11 @@ const expertiseCategories: ExpertiseCategory[] = [
   },
   {
     number: '02', title: 'Impression 3D', href: '/impression-3d',
+    image: {
+      src: '/images/services/impression-serie/assemblages-mecaniques-imprimes-3d.webp',
+      alt: 'Rangées de mécanismes noirs imprimés en 3D et assemblés en série',
+      position: '50% 36%',
+    },
     services: [
       { name: 'FDM', href: '/services/impression-3d/fdm' },
       { name: 'Résine', href: '/services/impression-3d/resine' },
@@ -44,6 +56,11 @@ const expertiseCategories: ExpertiseCategory[] = [
   },
   {
     number: '03', title: 'Électronique & motorisation', titleLines: ['Électronique', '& motorisation'], href: '/services/electronique',
+    image: {
+      src: '/images/services/essai-motorisation-positions-arret.webp',
+      alt: 'Essai de motorisation pour valider l’orientation et les positions d’arrêt',
+      position: '50% 50%',
+    },
     services: [
       { name: 'Électronique', href: '/services/electronique' },
       { name: 'Motorisation', href: '/services/electronique' },
@@ -52,20 +69,6 @@ const expertiseCategories: ExpertiseCategory[] = [
     ],
   },
 ]
-
-function PhotoPlaceholder({ alt }: { alt: string }) {
-  return (
-    <div
-      className="flex aspect-[16/9] items-center justify-center border-b border-dashed border-secondary-300 bg-secondary-50 text-secondary-500"
-      role="img"
-      aria-label={alt}
-    >
-      <svg className="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 16m-6-12h.01M6 20h12a2 2 0 002-2V6a2 2 0 002 2v12a2 2 0 002 2z" />
-      </svg>
-    </div>
-  )
-}
 
 export default function ServicesPage() {
   return (
@@ -81,7 +84,16 @@ export default function ServicesPage() {
             {expertiseCategories.map((category) => (
               <section key={category.title} className="overflow-hidden rounded-xl border border-secondary-200 bg-white transition-transform duration-200 hover:-translate-y-1">
                 <Link href={category.href} className="group block touch-manipulation transition-opacity hover:opacity-80 active:opacity-70" aria-label={`Voir ${category.title}`}>
-                  <PhotoPlaceholder alt={`Photo à venir – ${category.title}`} />
+                  <div className="relative aspect-[4/3] overflow-hidden bg-secondary-50">
+                    <Image
+                      src={category.image.src}
+                      alt={category.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 320px, (min-width: 768px) 31vw, 100vw"
+                      className="object-cover"
+                      style={{ objectPosition: category.image.position }}
+                    />
+                  </div>
                 </Link>
                 <div className="p-6 md:p-7">
                   <div className="flex min-h-[3.9rem] items-start justify-between gap-4">
