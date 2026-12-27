@@ -5,7 +5,7 @@ export type Print3DGalleryImage = {
   src: string
   alt: string
   fit?: 'cover' | 'contain'
-  frame?: 'compact-landscape'
+  frame?: 'compact-landscape' | 'standard'
 }
 
 type Print3DHeroGalleryProps = {
@@ -30,7 +30,9 @@ export default function Print3DHeroGallery({ images = [] }: Print3DHeroGalleryPr
     const image = images[0]
     const frame = image.frame === 'compact-landscape'
       ? 'mx-auto aspect-[5/3] w-[92%]'
-      : 'h-[280px] sm:h-[360px] lg:h-[min(54svh,520px)]'
+      : image.frame === 'standard'
+        ? 'aspect-[4/3] w-full'
+        : 'h-[280px] sm:h-[360px] lg:h-[min(54svh,520px)]'
     return <GallerySlot image={image} className={frame} />
   }
 

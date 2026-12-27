@@ -1046,6 +1046,13 @@ export const servicesData: Record<string, ServiceData> = {
     headline: 'Prototypage -\nDu concept au prototype',
     subheadline: 'Validez vos idées rapidement avec des prototypes fonctionnels. Itérations rapides, tests utilisateurs, validation avant production.',
     description: 'Le prototypage rapide permet de tester vos concepts avant investissement lourd. Prototypes visuels ou fonctionnels, nous adaptons l\'approche à vos objectifs.',
+    galleryImages: [
+      {
+        src: '/images/services/prototypage/prototype-mecanisme-roulette-plv.jpeg',
+        alt: 'Prototype d’un mécanisme à roulette conçu pour tester un concept de PLV',
+        frame: 'standard',
+      },
+    ],
     features: [
       {
         title: 'Prototypes fonctionnels',
@@ -1106,13 +1113,14 @@ export const servicesData: Record<string, ServiceData> = {
       {
         afterSection: 0,
         position: 'right',
-        alt: 'Prototype fonctionnel d’un mécanisme de défilement à film',
+        alt: 'Prototype de distributeur de tickets pour PLV',
         visualSize: 'compact',
         maxWidth: 550,
         image: {
-          src: '/images/services/prototypage/prototype-mecanisme-defilement-film.jpeg',
-          alt: 'Prototype fonctionnel d’un mécanisme de défilement à film',
-          caption: 'Prototype d’un mécanisme à roulette pour tester un concept de PLV',
+          src: '/images/services/prototypage/prototype-distributeur-tickets-plv.webp',
+          alt: 'Ticket noir sortant du distributeur motorisé monté sur un support blanc',
+          caption: 'Prototype de distributeur pour PLV interactive. Chaque pression sur le bouton délivre un seul ticket.',
+          objectPosition: '54% 50%',
           hoverZoom: true,
           aspect: 'standard',
           fit: 'cover',
