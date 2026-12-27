@@ -8,7 +8,7 @@ type ServiceCard = {
   name: string
   href?: string
   alt: string
-  image?: { src: string; background: string; frame: string; position: string }
+  image?: { src: string; background: string; frame: string; position: string; tone?: string }
 }
 
 type ComparisonRow = {
@@ -63,9 +63,12 @@ function ServiceCard({ card, wide = false }: { card: ServiceCard; wide?: boolean
   const content = (
     <div className="relative overflow-hidden rounded-xl">
       {card.image ? (
-        <div className="relative aspect-[9/8] overflow-hidden md:aspect-[16/9]" style={{ background: card.image.background }}>
+        <div
+          className={`relative overflow-hidden ${wide ? 'aspect-[5/2] md:aspect-[32/9]' : 'aspect-[9/8] md:aspect-[16/9]'} ${card.image.tone ?? ''}`}
+          style={{ background: card.image.background }}
+        >
           <div className={`absolute ${card.image.frame}`}>
-            <Image src={card.image.src} alt={card.alt} fill sizes="(min-width: 1280px) 600px, 55vw" className={`object-cover ${card.image.position}`} />
+            <Image src={card.image.src} alt={card.alt} fill sizes={wide ? '(min-width: 1024px) 1024px, 100vw' : '(min-width: 1280px) 600px, 55vw'} className={`object-cover ${card.image.position}`} />
           </div>
         </div>
       ) : <PhotoPlaceholder alt={card.alt} wide={wide} />}
