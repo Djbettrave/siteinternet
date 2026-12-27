@@ -1,19 +1,38 @@
 import type { Metadata } from 'next'
 import ServiceNavigationPage from '@/components/services/ServiceNavigationPage'
 
+const title = 'Impression 3D à Paris et en Île-de-France'
+const description = 'Atelier à Suresnes, près de Paris. Impression 3D sur mesure en FDM, résine et métal, du prototype à la série. Demandes express étudiées sur fichier.'
+const canonical = 'https://www.inphenix-system.fr/impression-3d'
+
 export const metadata: Metadata = {
-  title: 'Impression 3D à Suresnes, près de Paris | FDM et résine',
-  description: 'Comparez les matériaux et procédés d’impression 3D à Suresnes, près de Paris. FDM, résine, métal et grand format sur devis. Demandes express étudiées sur fichier.',
-  alternates: { canonical: 'https://www.inphenix-system.fr/impression-3d' },
+  title,
+  description,
+  openGraph: {
+    type: 'website',
+    locale: 'fr_FR',
+    siteName: 'Inphenix System',
+    url: canonical,
+    title: `${title} | Inphenix`,
+    description,
+    images: [{ url: '/images/secteurs/architecture/maquette-architecturale-impression-3d-fdm.jpg', alt: 'Maquette de maison avec escalier extérieur imprimée en 3D par dépôt de filament (FDM)' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${title} | Inphenix`,
+    description,
+    images: ['/images/secteurs/architecture/maquette-architecturale-impression-3d-fdm.jpg'],
+  },
+  alternates: { canonical },
 }
 
 const cards = [
   {
     name: 'Impression 3D FDM',
     href: '/services/impression-3d/fdm',
-    alt: 'Maquette de maison avec escalier extérieur imprimée en 3D par dépôt de filament',
+    alt: 'Maquette de maison avec escalier extérieur imprimée en 3D par dépôt de filament (FDM)',
     image: {
-      src: '/images/secteurs/architecture/architecture-hero-escalier.jpg',
+      src: '/images/secteurs/architecture/maquette-architecturale-impression-3d-fdm.jpg',
       background: 'linear-gradient(#bcb2ac 38%, #d2c7bf 43%, #e0d7d1 90%)',
       frame: 'top-0 left-1/2 -translate-x-1/2 h-[87%] md:h-full aspect-[11/6] [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]',
       position: 'object-center [mask-image:linear-gradient(to_bottom,black_94%,transparent)]',
@@ -23,9 +42,9 @@ const cards = [
   {
     name: 'Impression 3D Résine',
     href: '/services/impression-3d/resine',
-    alt: 'Deux prototypes de flacons Cartier en résine avec motifs en relief',
+    alt: 'Deux prototypes de flacons Cartier imprimés en résine avec des motifs en relief',
     image: {
-      src: '/images/services/impression-resine/prototypes-flacons-cartier-resine-cadre-equilibre.jpeg',
+      src: '/images/services/impression-resine/flacons-cartier-impression-3d-resine.jpeg',
       background: 'linear-gradient(#c5b09b, #cebba9 24%, #cdb9a5 44%, #b59f89 50%, #e1d1c2 54%, #dbcbbb 62%, #efe5dc 77%)',
       frame: '-top-[3%] left-1/2 -translate-x-1/2 h-[94%] aspect-[1050/1448] [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]',
       position: 'object-center [mask-image:linear-gradient(to_bottom,black_94%,transparent)]',
@@ -35,7 +54,7 @@ const cards = [
   {
     name: 'Impression 3D Métal',
     href: '/services/impression-3d/metal',
-    alt: 'Pièce mécanique en métal imprimée en 3D sur fond clair',
+    alt: 'Pièce mécanique en métal imprimée en 3D avec nervures et trous de fixation',
     image: {
       src: '/images/services/impression-metal/piece-mecanique-impression-3d-metal.webp',
       background: 'linear-gradient(#d0cacb, #d7d0d1 32%, #d8d2d3 85%)',
@@ -47,7 +66,7 @@ const cards = [
   {
     name: 'Impression 3D Grand Format',
     href: '/services/impression-3d/grand-format',
-    alt: 'Cheval Guerlain imprimé en 3D en grand format sur son socle',
+    alt: 'Sculpture de cheval sur socle Guerlain réalisée en impression 3D grand format',
     image: {
       src: '/images/projects/completed/cheval-guerlain-impression-3d-grand-format.webp',
       background: 'linear-gradient(#858385, #a5a2a7 20%, #a6a4a9 58%, #bcbac0 61%, #d5d3da 87%)',
@@ -59,7 +78,7 @@ const cards = [
   {
     name: 'Impression 3D en série',
     href: '/services/impression-3d/en-serie',
-    alt: 'Rangées de pièces octogonales noires imprimées en 3D en série',
+    alt: 'Rangées de pièces octogonales creuses produites en série par impression 3D',
     image: {
       src: '/images/services/impression-serie/pieces-octogonales-noires-impression-3d-serie.webp',
       background: '#363638',
@@ -83,18 +102,18 @@ const comparison = [
 export default function Impression3DPage() {
   return (
     <ServiceNavigationPage
-      title={'Impression 3D à Suresnes\nTechnologies et matériaux'}
-      intro="Basé à Suresnes, Inphenix System accompagne vos projets d’impression 3D, du prototype à la production en série, à Paris, en Île-de-France et partout en France."
+      title={'Impression 3D à Paris\net en Île-de-France'}
+      intro="Dans notre atelier de Suresnes (92), nous imprimons vos pièces sur mesure, du prototype à la série. Nous travaillons avec des clients à Paris, en Île-de-France et dans toute la France."
       cards={cards}
       afterCards={{
         centeredItalic: true,
-        description: 'À partir d’un fichier 3D, d’un dessin ou d’un objet existant, nous choisissons la technique d’impression 3D adaptée à son usage : prototype, pièce décorative, maquette, petite série ou pièce fonctionnelle. Selon le projet, la pièce peut ensuite être poncée, peinte, assemblée ou intégrée à son environnement.',
+        description: 'Pour une maquette, un boîtier ou une pièce fonctionnelle, nous choisissons le procédé selon les dimensions, les contraintes mécaniques et la finition attendue. Besoin d’une impression 3D rapide ? Envoyez votre fichier avec les dimensions, la quantité, les finitions et la date souhaitée. Nous confirmons le délai avant fabrication.',
       }}
       comparison={comparison}
       faqs={[
         {
-          question: 'Une impression 3D express en 24 h est-elle possible près de Paris ?',
-          answer: 'La faisabilité dépend de la taille de la pièce, du matériau, du nombre d’exemplaires et des finitions. Joignez le fichier 3D et précisez la date et l’heure souhaitées. L’atelier de Suresnes confirme le délai de fabrication après étude du fichier. Prévoyez aussi le temps de transport en cas de livraison.',
+          question: 'Peut-on obtenir une impression 3D express en 24 h à Paris ?',
+          answer: 'Une fabrication en 24 h peut être possible selon les dimensions, le matériau, la quantité et les finitions. Pour une livraison à Paris ou ailleurs en Île-de-France, indiquez votre code postal et l’heure de réception souhaitée. Nous vérifions le temps de fabrication à Suresnes et le temps de transport avant de confirmer la date.',
         },
         {
           question: 'Quel matériau choisir pour une pièce fonctionnelle ?',

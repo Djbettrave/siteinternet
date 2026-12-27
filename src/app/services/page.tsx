@@ -2,10 +2,29 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+const title = 'Prototypage, impression 3D et électronique à Suresnes'
+const description = 'À Suresnes, près de Paris, Inphenix System réunit conception, impression 3D, électronique et motorisation pour vos prototypes et petites séries.'
+const canonical = 'https://www.inphenix-system.fr/services'
+
 export const metadata: Metadata = {
-  title: 'Nos expertises | Inphenix System',
-  description: 'Conception et fabrication, impression 3D, électronique et intégration : découvrez les expertises d’Inphenix System.',
-  alternates: { canonical: 'https://www.inphenix-system.fr/services' },
+  title,
+  description,
+  openGraph: {
+    type: 'website',
+    locale: 'fr_FR',
+    siteName: 'Inphenix System',
+    url: canonical,
+    title: `${title} | Inphenix`,
+    description,
+    images: [{ url: '/images/services/prototypage/prototype-mecanisme-roulette-plv.jpeg', alt: 'Prototype de PLV avec roulette crantée et manivelle sur un socle blanc' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${title} | Inphenix`,
+    description,
+    images: ['/images/services/prototypage/prototype-mecanisme-roulette-plv.jpeg'],
+  },
+  alternates: { canonical },
 }
 
 type ExpertiseService = {
@@ -28,7 +47,7 @@ const expertiseCategories: ExpertiseCategory[] = [
     number: '01', title: 'Conception & fabrication', titleLines: ['Conception', '& fabrication'], href: '/conception-fabrication',
     image: {
       src: '/images/services/prototypage/prototype-mecanisme-roulette-plv.jpeg',
-      alt: 'Prototype de mécanisme à roulette pour une PLV',
+      alt: 'Prototype de PLV avec roulette crantée et manivelle sur un socle blanc',
       position: '50% 50%',
     },
     services: [
@@ -43,7 +62,7 @@ const expertiseCategories: ExpertiseCategory[] = [
     number: '02', title: 'Impression 3D', href: '/impression-3d',
     image: {
       src: '/images/services/impression-serie/pieces-octogonales-noires-impression-3d-serie.webp',
-      alt: 'Pièces octogonales noires imprimées en 3D en série',
+      alt: 'Série de pièces octogonales noires imprimées en 3D et alignées sur une table',
       position: '50% 24%',
     },
     services: [
@@ -58,7 +77,7 @@ const expertiseCategories: ExpertiseCategory[] = [
     number: '03', title: 'Électronique & motorisation', titleLines: ['Électronique', '& motorisation'], href: '/services/electronique',
     image: {
       src: '/images/services/essai-motorisation-positions-arret.webp',
-      alt: 'Essai de motorisation pour valider l’orientation et les positions d’arrêt',
+      alt: 'Mécanisme de rotation sur un plateau gradué pour tester les positions d’arrêt',
       position: '50% 50%',
     },
     services: [
@@ -77,7 +96,7 @@ export default function ServicesPage() {
         <div className="container-custom max-w-5xl">
           <header className="mb-6 text-center md:mb-10">
             <h1 className="text-3xl font-bold leading-tight text-secondary-900 md:text-4xl">Nos expertises</h1>
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-secondary-600 md:text-lg">De la conception à la fabrication, Inphenix System peut prendre en charge votre projet dans sa globalité. Basé à Suresnes, en Île-de-France, notre atelier réunit les savoir-faire nécessaires pour réaliser votre projet.</p>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-secondary-600 md:text-lg">Notre atelier de Suresnes, près de Paris, réunit conception, impression 3D et électronique. Nous réalisons vos prototypes et petites séries, du premier dessin au montage des mécanismes.</p>
           </header>
 
           <div className="grid gap-6 md:grid-cols-3 md:gap-6">
