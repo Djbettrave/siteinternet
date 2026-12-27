@@ -135,6 +135,15 @@ export default function ServicePage({ service }: ServicePageProps) {
     ? `/services/impression-3d/${service.slug.replace('impression-3d-', '')}`
     : `/services/${service.slug}`
   const showFaqs = ['impression-3d-fdm'].includes(service.slug) && service.faqs.length > 0
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.metaDescription || service.subheadline,
+    url: `https://www.inphenix-system.fr${servicePath}`,
+    provider: { '@id': 'https://www.inphenix-system.fr/#localbusiness' },
+    areaServed: { '@type': 'Country', name: 'France' },
+  }
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -154,6 +163,7 @@ export default function ServicePage({ service }: ServicePageProps) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c') }} />
       <BreadcrumbSchema items={[{ name: 'Accueil', path: '/' }, { name: 'Services', path: '/services' }, { name: service.name, path: servicePath }]} />
       {showFaqs && (
         <script

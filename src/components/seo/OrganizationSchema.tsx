@@ -1,22 +1,21 @@
+import { BUSINESS_ADDRESS, CONTACT_INFO } from '@/data/contact'
+
 export default function OrganizationSchema() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': 'https://www.inphenix-system.fr/#organization',
     name: 'Inphenix System',
     url: 'https://www.inphenix-system.fr',
     logo: 'https://www.inphenix-system.fr/logo.png',
     description: 'Bureau d\'étude spécialisé en impression 3D et développement électronique. Prototypage rapide, scan 3D, modélisation pour tous secteurs.',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'FR',
-    },
+    address: BUSINESS_ADDRESS,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
-      email: 'contact@inphenix-system.fr',
+      email: CONTACT_INFO.email,
       availableLanguage: ['French'],
     },
-    sameAs: [],
     areaServed: {
       '@type': 'Country',
       name: 'France',
@@ -38,6 +37,7 @@ export default function OrganizationSchema() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
+            provider: { '@id': 'https://www.inphenix-system.fr/#organization' },
             name: 'Impression 3D FDM',
             description: 'Impression 3D par dépôt de filament fondu pour pièces résistantes et fonctionnelles.',
           },
@@ -46,6 +46,7 @@ export default function OrganizationSchema() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
+            provider: { '@id': 'https://www.inphenix-system.fr/#organization' },
             name: 'Impression 3D Résine',
             description: 'Impression 3D haute précision pour détails fins et surfaces lisses.',
           },
@@ -54,18 +55,12 @@ export default function OrganizationSchema() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
+            provider: { '@id': 'https://www.inphenix-system.fr/#organization' },
             name: 'Développement Électronique',
             description: 'Conception et fabrication de solutions électroniques sur mesure.',
           },
         },
       ],
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      reviewCount: '300',
-      bestRating: '5',
-      worstRating: '1',
     },
   }
 

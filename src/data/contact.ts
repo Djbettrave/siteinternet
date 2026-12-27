@@ -7,3 +7,12 @@ export const CONTACT_INFO = {
   city: '92150 Suresnes, France',
   devisUrl: 'https://impression3d.inphenix-system.fr',
 } as const
+
+export const BUSINESS_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: CONTACT_INFO.address,
+  postalCode: '92150',
+  addressLocality: 'Suresnes',
+  addressRegion: 'Île-de-France',
+  addressCountry: 'FR',
+} as const

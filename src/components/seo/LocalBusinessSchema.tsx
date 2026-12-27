@@ -1,3 +1,5 @@
+import { BUSINESS_ADDRESS, CONTACT_INFO } from '@/data/contact'
+
 export default function LocalBusinessSchema() {
   const schema = {
     '@context': 'https://schema.org',
@@ -6,15 +8,10 @@ export default function LocalBusinessSchema() {
     name: 'Inphenix System',
     description: 'Bureau d\'étude spécialisé en impression 3D et développement électronique.',
     url: 'https://www.inphenix-system.fr',
-    telephone: '',
-    email: 'contact@inphenix-system.fr',
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'FR',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-    },
+    telephone: CONTACT_INFO.phoneHref.slice(4),
+    parentOrganization: { '@id': 'https://www.inphenix-system.fr/#organization' },
+    email: CONTACT_INFO.email,
+    address: BUSINESS_ADDRESS,
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -23,26 +20,11 @@ export default function LocalBusinessSchema() {
         closes: '18:00',
       },
     ],
-    priceRange: '€€',
     currenciesAccepted: 'EUR',
     paymentAccepted: 'Virement bancaire, Carte bancaire',
     areaServed: {
       '@type': 'Country',
       name: 'France',
-    },
-    serviceArea: {
-      '@type': 'GeoCircle',
-      geoMidpoint: {
-        '@type': 'GeoCoordinates',
-        latitude: 46.603354,
-        longitude: 1.888334,
-      },
-      geoRadius: '1000000',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      reviewCount: '300',
     },
   }
 

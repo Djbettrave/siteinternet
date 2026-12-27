@@ -317,7 +317,7 @@ export default function ContactPage() {
                 <h3 className="font-semibold text-secondary-900 mb-4">Notre engagement</h3>
                 <ul className="space-y-3">
                   {[
-                    'Réponse sous 24h',
+                    'Réponse sous 24 à 48 heures',
                     'Devis gratuit et détaillé',
                     'Conseils techniques inclus',
                     'Confidentialité garantie',

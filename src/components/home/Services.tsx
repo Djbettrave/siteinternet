@@ -10,7 +10,7 @@ const services = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
       </svg>
     ),
-    features: ['FDM haute résistance', 'Résine haute précision', 'Grand format jusqu\'à 1m'],
+    features: ['FDM haute résistance', 'Résine haute précision', 'Grand format sur mesure'],
   },
   {
     title: 'Scan & Modélisation 3D',
@@ -100,6 +100,11 @@ export default function Services() {
           ))}
         </div>
 
+        <p className="mt-8 text-center">
+          <Link href="/impression-3d" className="font-medium text-primary-700 underline underline-offset-4">
+            Comparer les technologies et les matériaux d’impression 3D
+          </Link>
+        </p>
       </div>
     </section>
   )

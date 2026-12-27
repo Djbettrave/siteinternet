@@ -50,9 +50,19 @@ export default function CookieBanner() {
           strategy="afterInteractive"
           onLoad={() => {
             window.dataLayer = window.dataLayer || []
-            window.gtag = function (...args: unknown[]) { window.dataLayer.push(args) }
+            window.gtag = function (..._args: unknown[]) { window.dataLayer.push(arguments) }
             window.gtag('js', new Date())
             window.gtag('config', GA_ID)
+            const host = document.referrer.split('/')[2]?.toLowerCase()
+            const sources: Record<string, string> = {
+              'chatgpt.com': 'chatgpt',
+              'chat.openai.com': 'chatgpt',
+              'perplexity.ai': 'perplexity',
+              'www.perplexity.ai': 'perplexity',
+              'gemini.google.com': 'gemini',
+            }
+            const source = host && Object.prototype.hasOwnProperty.call(sources, host) && sources[host]
+            if (source) window.gtag('event', 'ai_referral', { ai_source: source })
           }}
         />
       )}

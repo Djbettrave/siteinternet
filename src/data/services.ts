@@ -393,6 +393,8 @@ export const servicesData: Record<string, ServiceData> = {
   'impression-3d-fdm': {
     slug: 'impression-3d-fdm',
     name: 'Impression 3D FDM',
+    metaTitle: 'Impression 3D FDM à Suresnes et Paris sur devis',
+    metaDescription: 'Prototypes et petites séries en PLA, PETG, ABS ou TPU à Suresnes, près de Paris. Besoin d’une impression 3D express en 24 h ? Faisabilité sur fichier.',
     category: 'Impression 3D',
     heroLayout: 'text-left',
     galleryImages: [
@@ -493,15 +495,19 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     process: [
       { step: 1, title: 'Envoi du fichier', description: 'Transmettez votre fichier 3D (STL, OBJ, STEP) ou décrivez votre besoin pour une modélisation.' },
-      { step: 2, title: 'Devis sous 24h', description: 'Analyse de votre projet, choix du matériau et du process, devis détaillé.' },
+      { step: 2, title: 'Devis sur mesure', description: 'Analyse de votre projet, choix du matériau et du process, devis détaillé.' },
       { step: 3, title: 'Validation et lancement', description: 'Après validation, lancement de la production. Suivi en temps réel possible.' },
       { step: 4, title: 'Impression et contrôle', description: 'Impression sur nos machines, contrôle qualité de chaque pièce.' },
       { step: 5, title: 'Livraison', description: 'Expédition sécurisée ou retrait en atelier selon vos préférences.' },
     ],
     faqs: [
       {
+        question: 'Peut-on imprimer une pièce en FDM en 24 h ?',
+        answer: 'Pour une demande express, transmettez votre fichier, la quantité et votre échéance. L’atelier vérifie le temps d’impression, les finitions et la disponibilité des machines avant de confirmer le délai.',
+      },
+      {
         question: 'Quelle est la différence entre FDM et résine ?',
-        answer: 'Le FDM utilise des filaments et produit des pièces plus résistantes mécaniquement, idéales pour l\'usage fonctionnel. La résine offre plus de détails et des surfaces plus lisses, idéale pour les pièces visuelles et la joaillerie.',
+        answer: 'Le FDM dépose des couches de filament. Il convient notamment aux boîtiers et supports. La résine permet de reproduire des détails fins et des surfaces plus lisses. La résistance dépend du matériau, de la géométrie et de l’orientation de fabrication.',
       },
       {
         question: 'Quels formats de fichiers acceptez-vous ?',
@@ -514,7 +520,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     cta: {
       title: 'Un projet à imprimer en FDM ?',
-      description: 'Envoyez-nous votre fichier ou décrivez votre besoin. Devis gratuit sous 24h.',
+      description: 'Envoyez-nous votre fichier ou décrivez votre besoin. Devis gratuit sur mesure.',
     },
     relatedServices: [
       { name: 'Impression 3D Résine', href: '/services/impression-3d/resine' },
@@ -526,6 +532,8 @@ export const servicesData: Record<string, ServiceData> = {
   'impression-3d-resine': {
     slug: 'impression-3d-resine',
     name: 'Impression 3D Résine',
+    metaTitle: 'Impression 3D résine à Suresnes, près de Paris',
+    metaDescription: 'Impression 3D résine SLA et DLP à Suresnes pour maquettes, prototypes détaillés et pièces à surface lisse. Devis selon le fichier et les finitions.',
     category: 'Impression 3D',
     heroLayout: 'image-left',
     headline: 'Impression 3D Résine -\nPrécision et haute résolution',
@@ -647,7 +655,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     cta: {
       title: 'Besoin de précision ultime ?',
-      description: 'L\'impression résine est votre solution. Devis gratuit sous 24h.',
+      description: 'L\'impression résine est votre solution. Devis gratuit sur mesure.',
     },
     relatedServices: [
       { name: 'Impression 3D FDM', href: '/services/impression-3d/fdm' },
