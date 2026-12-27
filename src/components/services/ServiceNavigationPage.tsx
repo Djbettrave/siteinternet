@@ -1,12 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 type ServiceCard = {
   name: string
   href?: string
   alt: string
+  image?: { src: string; background: string; frame: string; position: string }
 }
 
 type ComparisonRow = {
@@ -60,7 +62,13 @@ function ServiceCard({ card, wide = false }: { card: ServiceCard; wide?: boolean
   const label = isPrintingCard ? card.name.replace('Impression 3D ', '') : card.name
   const content = (
     <div className="relative overflow-hidden rounded-xl">
-      <PhotoPlaceholder alt={card.alt} wide={wide} />
+      {card.image ? (
+        <div className="relative aspect-[9/8] overflow-hidden md:aspect-[16/9]" style={{ background: card.image.background }}>
+          <div className={`absolute ${card.image.frame}`}>
+            <Image src={card.image.src} alt={card.alt} fill sizes="(min-width: 1280px) 600px, 55vw" className={`object-cover ${card.image.position}`} />
+          </div>
+        </div>
+      ) : <PhotoPlaceholder alt={card.alt} wide={wide} />}
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-secondary-900/90 via-secondary-900/55 to-transparent px-3 pb-3 pt-12 text-white">
         <h2 className="min-w-0 leading-tight">
           {isPrintingCard && <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-100">Impression 3D</span>}
