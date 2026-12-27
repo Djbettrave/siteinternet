@@ -42,9 +42,9 @@ const expertiseCategories: ExpertiseCategory[] = [
   {
     number: '02', title: 'Impression 3D', href: '/impression-3d',
     image: {
-      src: '/images/services/impression-serie/assemblages-mecaniques-imprimes-3d.webp',
-      alt: 'Rangées de mécanismes noirs imprimés en 3D et assemblés en série',
-      position: '50% 36%',
+      src: '/images/services/impression-serie/pieces-octogonales-noires-impression-3d-serie.webp',
+      alt: 'Pièces octogonales noires imprimées en 3D en série',
+      position: '50% 24%',
     },
     services: [
       { name: 'FDM', href: '/services/impression-3d/fdm' },
